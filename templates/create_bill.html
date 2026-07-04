@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-4">
+    
+    <div class="mb-8 border-b border-gray-200 pb-5">
+        <h1 class="text-2xl font-bold leading-7 text-gray-900">{{ legend|default('Create Bill') }}</h1>
+        <p class="mt-1 text-sm text-gray-500">Record a new shared expense, upload the receipt, and allocate balances.</p>
+    </div>
+
+    <form method="POST" action="" enctype="multipart/form-data" class="bg-white shadow-sm border border-gray-200 border-t-4 border-t-indigo-500 rounded-lg flex flex-col overflow-hidden">
+        {{ form.hidden_tag() }}
+
+        <div class="p-6 sm:p-8 border-b border-gray-200">
+            <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-6">1. Bill Details</h3>
+            
+            <div class="grid grid-cols-1 gap-y-6 gap-x-6 sm:grid-cols-2">
+                <div class="sm:col-span-2 md:col-span-1">
+                    <label class="block text-sm font-semibold leading-6 text-gray-900">Bill Title</label>
+                    <div class="mt-2">
+                        {{ form.title(class="block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6") }}
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2 md:col-span-1">
+                    <label class="block text-sm font-semibold leading-6 text-gray-900">Category</label>
+                    <div class="mt-2">
+                        {{ form.category(class="block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 cursor-pointer") }}
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-sm font-semibold leading-6 text-gray-900">Description (Optional)</label>
+                    <div class="mt-2">
+                        {{ form.description(class="block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6") }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold leading-6 text-gray-900">Total Amount</label>
+                    <div class="mt-2 relative rounded-md shadow-sm">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <span id="currency-symbol" class="text-gray-500 sm:text-sm font-bold">£</span>
+                        </div>
+                        {{ form.amount(id="amount", min="0.01", class="block w-full rounded-md border-0 py-2 pl-8 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 font-medium") }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold leading-6 text-gray-900">Due Date</label>
+                    <div class="mt-2">
+                        {{ form.due_date(class="block w-full rounded-md border-0 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6") }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 sm:p-8 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">2. Remittance Advice</h3>
+            <label class="block text-sm font-medium leading-6 text-gray-700 mb-2">Upload Original Receipt <span class="text-red-500">*</span></label>
+            
+            <div class="flex justify-center rounded-lg border border-dashed border-gray-300 px-6 py-8 hover:bg-gray-50 hover:border-indigo-300 transition-colors bg-white" id="drop-zone">
+                <div class="text-center">
+                    <svg class="mx-auto h-10 w-10 text-gray-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
+                    </svg>
+                    <div class="mt-4 flex text-sm leading-6 text-gray-600 justify-center">
+                        <label for="proof" class="relative cursor-pointer rounded-md bg-transparent font-semibold text-indigo-600 focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 hover:text-indigo-500">
+                            <span>Upload a file</span>
+                            {{ form.proof(class="sr-only", id="proof", required=True, onchange="showSuccess()") }}
+                        </label>
+                        <p class="pl-1">or drag and drop</p>
+                    </div>
+                    <p class="text-xs leading-5 text-gray-500">PNG, JPG, PDF up to 10MB</p>
+                    
+                    <div id="upload-success" class="hidden mt-4 p-3 bg-green-50 rounded-md border border-green-200 shadow-sm">
+                        <p class="text-sm font-bold text-green-700 flex items-center justify-center gap-2">✅ Document Attached</p>
+                        <p id="file-name-display" class="text-xs text-green-600 mt-1 font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider">3. Balance Allocation</h3>
+                    <p class="text-xs text-gray-500 mt-1">Select housemates and distribute the cost.</p>
+                </div>
+                
+                <div class="flex items-center space-x-2 text-sm bg-gray-100 p-1 rounded-md border border-gray-200 shadow-sm">
+                    <label class="relative flex cursor-pointer items-center justify-center rounded px-3 py-1.5 hover:bg-white hover:shadow-sm transition-all has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:checked]:ring-1 has-[:checked]:ring-gray-200">
+                        <input type="radio" name="split_type" value="equal" checked onclick="toggleCustomAmounts(false)" class="peer sr-only">
+                        <span class="font-semibold text-gray-500 peer-checked:text-indigo-600">Split Equally</span>
+                    </label>
+                    <label class="relative flex cursor-pointer items-center justify-center rounded px-3 py-1.5 hover:bg-white hover:shadow-sm transition-all has-[:checked]:bg-white has-[:checked]:shadow-sm has-[:checked]:ring-1 has-[:checked]:ring-gray-200">
+                        <input type="radio" name="split_type" value="custom" onclick="toggleCustomAmounts(true)" class="peer sr-only">
+                        <span class="font-semibold text-gray-500 peer-checked:text-indigo-600">Custom Amounts</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {% if form.debtors.choices %}
+                    {% for value, label in form.debtors.choices %}
+                    <div class="relative flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50/30 transition-colors bg-white shadow-sm">
+                        <div class="flex items-center h-6">
+                            <input id="debtor-{{ value }}" name="debtors" type="checkbox" value="{{ value }}" 
+                                   class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer">
+                            <label for="debtor-{{ value }}" class="ml-3 font-semibold text-gray-900 cursor-pointer select-none">{{ label }}</label>
+                        </div>
+                        <div class="custom-amount-input hidden ml-2">
+                            <div class="relative rounded-md shadow-sm w-28">
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5">
+                                    <span class="dynamic-symbol text-gray-500 sm:text-sm font-medium">£</span>
+                                </div>
+                                <input type="number" step="0.01" min="0" name="amount_{{ value }}" placeholder="0.00" class="w-full rounded-md border-0 py-1.5 pl-7 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:text-sm focus:ring-2 focus:ring-indigo-600 font-medium">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full p-6 text-center border border-dashed border-gray-300 rounded-lg">
+                        <p class="text-sm text-gray-500 font-medium">No other housemates found in the system.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex items-center justify-end">
+            <a href="{{ url_for('main.dashboard') }}" class="text-sm font-semibold text-gray-600 hover:text-gray-900 mr-6 transition-colors">Cancel</a>
+            {{ form.submit(class="rounded-md bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-colors") }}
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedCurrency = localStorage.getItem('preferred_currency') || 'GBP';
+        const symbols = { 'GBP': '£', 'USD': '$', 'EUR': '€' };
+        
+        document.getElementById('currency-symbol').innerText = symbols[savedCurrency];
+        document.querySelectorAll('.dynamic-symbol').forEach(el => { el.innerText = symbols[savedCurrency]; });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const dueDateInput = document.getElementById('due_date');
+        if (dueDateInput) {
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date().toISOString().split('T')[0];
+            dueDateInput.setAttribute('min', today);
+        }
+    });
+
+    function showSuccess() {
+        const fileInput = document.getElementById('proof');
+        if (fileInput.files && fileInput.files[0]) {
+            document.getElementById('upload-success').classList.remove('hidden');
+            document.getElementById('file-name-display').textContent = fileInput.files[0].name;
+            document.getElementById('drop-zone').classList.add('border-green-300', 'bg-green-50/30');
+        }
+    }
+
+    function toggleCustomAmounts(show) {
+        document.querySelectorAll('.custom-amount-input').forEach(input => {
+            show ? input.classList.remove('hidden') : input.classList.add('hidden');
+        });
+    }
+
+    document.querySelectorAll('.custom-amount-input input').forEach(input => {
+        input.addEventListener('input', function() {
+            if (this.value) {
+                this.closest('.relative').querySelector('input[type="checkbox"]').checked = true;
+            }
+        });
+    });
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const fileInput = document.getElementById('proof');
+        if (!fileInput.files || fileInput.files.length === 0) {
+            e.preventDefault();
+            alert("A receipt photo must be uploaded before creating the bill.");
+            return;
+        }
+
+        const checkedDebtors = document.querySelectorAll('input[name="debtors"]:checked');
+        if (checkedDebtors.length === 0) {
+            e.preventDefault();
+            alert("Please select at least one housemate.");
+            return;
+        }
+        
+        const splitType = document.querySelector('input[name="split_type"]:checked').value;
+        if (splitType === 'custom') {
+            const totalBillInput = document.getElementById('amount').value;
+            const totalBill = parseFloat(totalBillInput);
+            
+            if (isNaN(totalBill) || totalBill <= 0) {
+                e.preventDefault();
+                alert("Please enter a valid total amount for the bill first.");
+                return;
+            }
+
+            let sumSplits = 0;
+            let hasEmpty = false;
+
+            checkedDebtors.forEach(function(checkbox) {
+                const amtInput = document.querySelector(`input[name="amount_${checkbox.value}"]`);
+                if (!amtInput.value || parseFloat(amtInput.value) <= 0) {
+                    hasEmpty = true;
+                    amtInput.classList.add('ring-2', 'ring-red-500');
+                } else {
+                    amtInput.classList.remove('ring-2', 'ring-red-500');
+                    sumSplits += parseFloat(amtInput.value);
+                }
+            });
+
+            if (hasEmpty) { 
+                e.preventDefault(); alert("Please enter valid positive amounts for all selected housemates."); return; 
+            }
+            
+            if (sumSplits > totalBill) {
+                e.preventDefault();
+                alert(`Error: The amount assigned to housemates (£${sumSplits.toFixed(2)}) cannot exceed the total bill (£${totalBill.toFixed(2)}). The remainder is automatically kept as your personal share.`);
+            }
+        }
+    });
+</script>
+{% endblock %}

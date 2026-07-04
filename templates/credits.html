@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white px-6 py-16 sm:py-24 lg:px-8 rounded-3xl shadow-sm border border-blue-100 border-t-4 border-t-blue-600">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="text-3xl font-extrabold tracking-tight text-blue-950 sm:text-4xl">Frameworks & Acknowledgements</h2>
+    <p class="mt-4 text-lg font-medium leading-8 text-blue-600">In accordance with the CS139 specification, this application relies on the following frameworks and features, all explicitly configured for secure, offline sandbox execution.</p>
+  </div>
+  <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
+    <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
+      
+      <div class="relative pl-16">
+        <dt class="text-base font-bold leading-7 text-blue-950">
+          <div class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-sm">FE</div>
+          Tailwind CSS
+        </dt>
+        <dd class="mt-2 text-base font-medium leading-7 text-blue-700">Used as the primary frontend CSS framework for rapid UI development and responsive design. The script is hosted locally to ensure strict offline compliance.</dd>
+      </div>
+
+      <div class="relative pl-16">
+        <dt class="text-base font-bold leading-7 text-blue-950">
+          <div class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-sm">BE</div>
+          Flask, SQLAlchemy & Security
+        </dt>
+        <dd class="mt-2 text-base font-medium leading-7 text-blue-700">The core Python backend framework and ORM. Utilizes Flask-WTF for strict form/CSRF validation, Werkzeug for password hashing, and Flask-Login for secure session management.</dd>
+      </div>
+
+      <div class="relative pl-16">
+        <dt class="text-base font-bold leading-7 text-blue-950">
+          <div class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-sm">i</div>
+          Chart.js, Confetti.js & CSV Export
+        </dt>
+        <dd class="mt-2 text-base font-medium leading-7 text-blue-700">Chart.js renders the interactive expense chart and Canvas and Confetti.js handles UI success celebrations (both downloaded and served locally). Python's native <code>csv</code> module generates the downloadable ledgers.</dd>
+      </div>
+
+      <div class="relative pl-16">
+        <dt class="text-base font-bold leading-7 text-blue-950">
+          <div class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-sm">$</div>
+          Offline Currency Conversion
+        </dt>
+        <dd class="mt-2 text-base font-medium leading-7 text-blue-700">Custom Vanilla JavaScript implements a real-time, sandbox-compliant currency converter. It dynamically recalculates ledger balances using a static, offline exchange rate matrix to strictly adhere to the no-external-API policy.</dd>
+      </div>
+
+    </dl>
+  </div>
+</div>
+{% endblock %}

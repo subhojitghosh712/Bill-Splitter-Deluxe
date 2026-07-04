@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-blue-100 pb-5">
+    <div>
+        <h1 class="text-2xl font-extrabold leading-7 text-blue-950">Household Summary</h1>
+        <p class="mt-1 text-sm text-blue-600 font-medium">Annual overview of your shared living expenses for {{ year }}.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+        <a href="{{ url_for('main.export_summary_csv') }}" class="rounded-md bg-white px-4 py-2 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-inset ring-blue-200 hover:bg-blue-50 transition-colors flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+            Download CSV Report
+        </a>
+    </div>
+</div>
+
+<div class="mb-8 bg-blue-600 rounded-2xl shadow-md p-8 text-center sm:text-left relative overflow-hidden border border-blue-700">
+    <svg class="absolute -right-10 -bottom-10 h-64 w-64 text-blue-500 opacity-20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12 7.5a.75.75 0 0 1 .75.75v.69a4.46 4.46 0 0 1 2.13.932.75.75 0 0 1-.959 1.156 2.96 2.96 0 0 0-1.921-.688 1.5 1.5 0 0 0-.3 2.97l.884.177a3 3 0 0 1 .6 5.94v.813a.75.75 0 0 1-1.5 0v-.69a4.46 4.46 0 0 1-2.13-.932.75.75 0 0 1 .959-1.156 2.96 2.96 0 0 0 1.921.688 1.5 1.5 0 0 0 .3-2.97l-.884-.177a3 3 0 0 1-.6-5.94v-.813a.75.75 0 0 1 .75-.75Z" /></svg>
+    <div class="relative z-10">
+        <p class="text-sm font-extrabold text-blue-200 uppercase tracking-widest mb-1">Total Household Expenses ({{ year }})</p>
+        <h2 class="text-5xl font-black text-white">£{{ "%.2f"|format(annual_total) }}</h2>
+    </div>
+</div>
+
+<div class="bg-white shadow-sm border border-blue-100 border-t-4 border-t-blue-600 rounded-2xl overflow-hidden">
+    <div class="px-6 py-5 border-b border-blue-100 bg-blue-50/50">
+        <h3 class="text-base font-bold text-blue-950 uppercase tracking-wider">Monthly Breakdown</h3>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-blue-100">
+            <thead class="bg-white">
+                <tr>
+                    <th scope="col" class="py-3.5 pl-6 pr-3 text-left text-xs font-extrabold text-blue-500 uppercase tracking-wider">Month</th>
+                    <th scope="col" class="px-3 py-3.5 text-center text-xs font-extrabold text-blue-500 uppercase tracking-wider">Bills Issued</th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-extrabold text-blue-500 uppercase tracking-wider">Category Breakdown</th>
+                    <th scope="col" class="px-6 py-3.5 text-right text-xs font-extrabold text-blue-500 uppercase tracking-wider">Monthly Total</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-blue-50 bg-white">
+                {% if monthly_breakdown %}
+                    {% for month_name, data in monthly_breakdown %}
+                    <tr class="hover:bg-blue-50/30 transition-colors">
+                        <td class="whitespace-nowrap py-4 pl-6 pr-3 text-sm font-bold text-blue-950">{{ month_name }}</td>
+                        
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-center text-blue-600 font-medium">
+                            <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-700">
+                                {{ data['bill_count'] }} Bills
+                            </span>
+                        </td>
+                        
+                        <td class="px-3 py-4 text-sm text-left">
+                            <div class="flex flex-wrap gap-2">
+                                {% for cat_name, amount in data['category_breakdown'].items() %}
+                                    {% if amount > 0 %}
+                                    <span class="inline-flex items-center rounded-md bg-white px-2 py-1 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-200 shadow-sm">
+                                        {{ cat_name }}: <span class="font-bold text-blue-950 ml-1">£{{ "%.2f"|format(amount) }}</span>
+                                    </span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </td>
+                        
+                        <td class="whitespace-nowrap px-6 py-4 text-sm font-extrabold text-blue-950 text-right">£{{ "%.2f"|format(data['total']) }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="py-10 text-center text-sm font-bold text-blue-300">No expenses recorded for {{ year }} yet.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
