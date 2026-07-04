@@ -1,4 +1,3 @@
-<img width="1681" height="781" alt="image" src="https://github.com/user-attachments/assets/c3266304-3a83-4248-a591-d86099991d63" />
 # Bill Splitter Deluxe
 
 ## Project Overview
