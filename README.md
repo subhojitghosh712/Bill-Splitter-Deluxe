@@ -1,4 +1,4 @@
-
+<img width="1681" height="781" alt="image" src="https://github.com/user-attachments/assets/c3266304-3a83-4248-a591-d86099991d63" />
 # Bill Splitter Deluxe
 
 ## Project Overview
@@ -39,4 +39,18 @@ I also added several extra features to improve the user experience:
 * **Admin Login:** Email - admin@warwick.ac.uk / Password - admin123
 * Please see **`CS139_Coursework.mp4`** for the full video walkthrough.
 =======
-# Bill-Splitter-Deluxe
+# Website Screenshots
+
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/4fe2405e-8ea8-4d81-b9b4-f72466e9f17a" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/15c260f8-8e31-4f96-b922-15b53c7ec934" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/69341418-ac6e-427d-b18f-6433ee631062" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/d4f3aea0-1e57-4b16-ac1d-770c7c80a0ba" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/f880c011-7923-4ad6-b02f-86748af134b4" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/14fb8905-041b-420a-9abf-30ffbbd0c78a" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/a80596fd-37d8-457f-b4bb-497ec49b3d26" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/0fad9b90-a6ad-49aa-bee0-f33fe05b3503" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/68f25687-6c37-4397-949e-d335269b047f" />
+<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/89124ba9-0303-4be3-b587-69fd66b5d6a2" />
+
+
+
