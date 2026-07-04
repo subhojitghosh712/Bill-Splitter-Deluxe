@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Bill Splitter Deluxe
 
 ## Project Overview
@@ -40,4 +40,3 @@ I also added several extra features to improve the user experience:
 * Please see **`CS139_Coursework.mp4`** for the full video walkthrough.
 =======
 # Bill-Splitter-Deluxe
->>>>>>> 50ec1329db975b11ceda915f812617c9ba55048d
